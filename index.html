@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruly Amalia Anjani - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-gray-800">Ruly Amalia Anjani</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition duration-300">Beranda</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition duration-300">Tentang</a>
+                    <a href="#skills" class="text-gray-700 hover:text-blue-600 transition duration-300">Keahlian</a>
+                    <a href="#portfolio" class="text-gray-700 hover:text-blue-600 transition duration-300">Portfolio</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition duration-300">Kontak</a>
+                    <button onclick="showAdminLogin()" class="text-gray-500 hover:text-blue-600 transition duration-300">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700">Beranda</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700">Tentang</a>
+                <a href="#skills" class="block px-3 py-2 text-gray-700">Keahlian</a>
+                <a href="#portfolio" class="block px-3 py-2 text-gray-700">Portfolio</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <div id="heroImageContainer" class="w-32 h-32 mx-auto mb-8 rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+                <i class="fas fa-user text-6xl text-white"></i>
+            </div>
+            <h1 id="heroName" class="text-5xl md:text-7xl font-bold mb-4 fade-in">Ruly Amalia Anjani</h1>
+            <p id="heroTitle" class="text-xl md:text-2xl mb-8 fade-in">Web Developer & UI/UX Designer</p>
+            <p id="heroDescription" class="text-lg mb-8 max-w-2xl mx-auto fade-in">Passionate about creating beautiful and functional digital experiences</p>
+            <div class="space-x-4">
+                <a href="#portfolio" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">Lihat Portfolio</a>
+                <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition duration-300">Hubungi Saya</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tentang Saya</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div id="aboutImageContainer" class="w-64 h-64 mx-auto bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-user text-8xl text-gray-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 id="aboutTitle" class="text-2xl font-bold text-gray-800 mb-4">Hello, I'm Ruly!</h3>
+                    <p id="aboutDescription" class="text-gray-600 mb-6 leading-relaxed">
+                        Saya adalah seorang web developer dan UI/UX designer dengan pengalaman lebih dari 3 tahun dalam menciptakan solusi digital yang inovatif. Saya memiliki passion yang besar dalam mengembangkan website dan aplikasi yang tidak hanya fungsional, tetapi juga memberikan pengalaman pengguna yang luar biasa.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <span class="font-semibold text-gray-800">Email:</span>
+                            <p id="aboutEmail" class="text-gray-600">ruly.anjani@email.com</p>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-800">Phone:</span>
+                            <p id="aboutPhone" class="text-gray-600">+62 812-3456-7890</p>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-800">Location:</span>
+                            <p id="aboutLocation" class="text-gray-600">Jakarta, Indonesia</p>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-800">Experience:</span>
+                            <p id="aboutExperience" class="text-gray-600">3+ Years</p>
+                        </div>
+                    </div>
+                    <a href="#" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                        <i class="fas fa-download mr-2"></i>Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Keahlian</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div id="skillsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skills will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Portfolio</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div id="portfolioContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Hubungi Saya</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Mari Berkolaborasi!</h3>
+                    <p class="text-gray-600 mb-8">Saya selalu terbuka untuk proyek baru dan kolaborasi menarik. Jangan ragu untuk menghubungi saya!</p>
+                    <div id="contactInfo" class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-600 w-6"></i>
+                            <span class="ml-4 text-gray-700">ruly.anjani@email.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 w-6"></i>
+                            <span class="ml-4 text-gray-700">+62 812-3456-7890</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-600 w-6"></i>
+                            <span class="ml-4 text-gray-700">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4 mt-8">
+                        <a href="#" class="text-blue-600 hover:text-blue-800 text-2xl"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 text-2xl"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 text-2xl"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <form onsubmit="handleContactForm(event)" class="space-y-6">
+                        <div>
+                            <input type="text" placeholder="Nama Lengkap" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Subjek" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <textarea placeholder="Pesan" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 Ruly Amalia Anjani. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Admin Login</h3>
+                <p class="text-gray-600">Masukkan kredensial admin</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="mb-4">
+                    <input type="text" id="adminUsername" placeholder="Username" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div class="mb-6">
+                    <input type="password" id="adminPassword" placeholder="Password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="button" onclick="hideAdminLogin()" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition duration-300">Batal</button>
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">Login</button>
+                </div>
+            </form>
+            <div class="mt-4 text-sm text-gray-500 text-center">
+                Demo: username = admin, password = admin123
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="admin-panel h-full overflow-y-auto">
+            <div class="max-w-6xl mx-auto p-6">
+                <div class="bg-white rounded-lg shadow-lg">
+                    <div class="flex justify-between items-center p-6 border-b">
+                        <h2 class="text-2xl font-bold text-gray-800">Admin Panel</h2>
+                        <div class="space-x-4">
+                            <button onclick="saveChanges()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                                <i class="fas fa-save mr-2"></i>Simpan Perubahan
+                            </button>
+                            <button onclick="logoutAdmin()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="grid md:grid-cols-4 gap-6">
+                            <!-- Admin Navigation -->
+                            <div class="md:col-span-1">
+                                <nav class="space-y-2">
+                                    <button onclick="showAdminSection('hero')" class="admin-nav-btn w-full text-left px-4 py-2 rounded-lg bg-blue-600 text-white">Hero Section</button>
+                                    <button onclick="showAdminSection('about')" class="admin-nav-btn w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100">About Section</button>
+                                    <button onclick="showAdminSection('skills')" class="admin-nav-btn w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100">Skills</button>
+                                    <button onclick="showAdminSection('portfolio')" class="admin-nav-btn w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100">Portfolio</button>
+                                    <button onclick="showAdminSection('contact')" class="admin-nav-btn w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100">Contact Info</button>
+                                </nav>
+                            </div>
+                            
+                            <!-- Admin Content -->
+                            <div class="md:col-span-3">
+                                <!-- Hero Section Admin -->
+                                <div id="adminHero" class="admin-section">
+                                    <h3 class="text-xl font-bold mb-4">Edit Hero Section</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Foto Profil</label>
+                                            <div class="flex items-center space-x-4">
+                                                <div id="heroImagePreview" class="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+                                                    <i class="fas fa-user text-2xl text-gray-400"></i>
+                                                </div>
+                                                <div>
+                                                    <input type="file" id="heroImageUpload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'hero')">
+                                                    <button type="button" onclick="document.getElementById('heroImageUpload').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                                        <i class="fas fa-upload mr-2"></i>Upload Foto
+                                                    </button>
+                                                    <button type="button" onclick="removeImage('hero')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 ml-2">
+                                                        <i class="fas fa-trash mr-2"></i>Hapus
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama</label>
+                                            <input type="text" id="editHeroName" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Titel/Profesi</label>
+                                            <input type="text" id="editHeroTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Deskripsi</label>
+                                            <textarea id="editHeroDescription" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- About Section Admin -->
+                                <div id="adminAbout" class="admin-section hidden">
+                                    <h3 class="text-xl font-bold mb-4">Edit About Section</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Foto About</label>
+                                            <div class="flex items-center space-x-4">
+                                                <div id="aboutImagePreview" class="w-32 h-32 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
+                                                    <i class="fas fa-user text-4xl text-gray-400"></i>
+                                                </div>
+                                                <div>
+                                                    <input type="file" id="aboutImageUpload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'about')">
+                                                    <button type="button" onclick="document.getElementById('aboutImageUpload').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                                        <i class="fas fa-upload mr-2"></i>Upload Foto
+                                                    </button>
+                                                    <button type="button" onclick="removeImage('about')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 ml-2">
+                                                        <i class="fas fa-trash mr-2"></i>Hapus
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Judul</label>
+                                            <input type="text" id="editAboutTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Deskripsi</label>
+                                            <textarea id="editAboutDescription" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg"></textarea>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                                <input type="email" id="editAboutEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                                <input type="text" id="editAboutPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Lokasi</label>
+                                                <input type="text" id="editAboutLocation" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Pengalaman</label>
+                                                <input type="text" id="editAboutExperience" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Skills Admin -->
+                                <div id="adminSkills" class="admin-section hidden">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-xl font-bold">Kelola Skills</h3>
+                                        <button onclick="addSkill()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                            <i class="fas fa-plus mr-2"></i>Tambah Skill
+                                        </button>
+                                    </div>
+                                    <div id="skillsAdmin" class="space-y-4">
+                                        <!-- Skills will be populated here -->
+                                    </div>
+                                </div>
+
+                                <!-- Portfolio Admin -->
+                                <div id="adminPortfolio" class="admin-section hidden">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-xl font-bold">Kelola Portfolio</h3>
+                                        <button onclick="addPortfolioItem()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                            <i class="fas fa-plus mr-2"></i>Tambah Project
+                                        </button>
+                                    </div>
+                                    <div id="portfolioAdmin" class="space-y-4">
+                                        <!-- Portfolio items will be populated here -->
+                                    </div>
+                                </div>
+
+                                <!-- Contact Admin -->
+                                <div id="adminContact" class="admin-section hidden">
+                                    <h3 class="text-xl font-bold mb-4">Edit Contact Info</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                            <input type="email" id="editContactEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                            <input type="text" id="editContactPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Lokasi</label>
+                                            <input type="text" id="editContactLocation" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let portfolioData = {
+            hero: {
+                name: "Ruly Amalia Anjani",
+                title: "Web Developer & UI/UX Designer",
+                description: "Passionate about creating beautiful and functional digital experiences",
+                imageData: null
+            },
+            about: {
+                title: "Hello, I'm Ruly!",
+                description: "Saya adalah seorang web developer dan UI/UX designer dengan pengalaman lebih dari 3 tahun dalam menciptakan solusi digital yang inovatif. Saya memiliki passion yang besar dalam mengembangkan website dan aplikasi yang tidak hanya fungsional, tetapi juga memberikan pengalaman pengguna yang luar biasa.",
+                email: "ruly.anjani@email.com",
+                phone: "+62 812-3456-7890",
+                location: "Jakarta, Indonesia",
+                experience: "3+ Years",
+                imageData: null
+            },
+            skills: [
+                { name: "HTML/CSS", level: 95, icon: "fab fa-html5" },
+                { name: "JavaScript", level: 90, icon: "fab fa-js-square" },
+                { name: "React", level: 85, icon: "fab fa-react" },
+                { name: "Node.js", level: 80, icon: "fab fa-node-js" },
+                { name: "UI/UX Design", level: 88, icon: "fas fa-paint-brush" },
+                { name: "Figma", level: 92, icon: "fab fa-figma" }
+            ],
+            portfolio: [
+                {
+                    title: "E-Commerce Website",
+                    description: "Modern e-commerce platform dengan fitur lengkap",
+                    image: "fas fa-shopping-cart",
+                    link: "#",
+                    tech: ["React", "Node.js", "MongoDB"],
+                    imageData: null
+                },
+                {
+                    title: "Mobile App Design",
+                    description: "UI/UX design untuk aplikasi mobile banking",
+                    image: "fas fa-mobile-alt",
+                    link: "#",
+                    tech: ["Figma", "Adobe XD", "Prototyping"],
+                    imageData: null
+                },
+                {
+                    title: "Corporate Website",
+                    description: "Website perusahaan dengan design modern",
+                    image: "fas fa-building",
+                    link: "#",
+                    tech: ["HTML", "CSS", "JavaScript"],
+                    imageData: null
+                }
+            ],
+            contact: {
+                email: "ruly.anjani@email.com",
+                phone: "+62 812-3456-7890",
+                location: "Jakarta, Indonesia"
+            }
+        };
+
+        // Admin Authentication
+        let isAdminLoggedIn = false;
+        const adminCredentials = { username: "admin", password: "admin123" };
+
+        // Initialize Portfolio
+        function initPortfolio() {
+            loadSkills();
+            loadPortfolio();
+            loadContactInfo();
+        }
+
+        // Load Skills
+        function loadSkills() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = '';
+            
+            portfolioData.skills.forEach(skill => {
+                const skillCard = document.createElement('div');
+                skillCard.className = 'bg-white p-6 rounded-lg shadow-lg card-hover';
+                skillCard.innerHTML = `
+                    <div class="text-center">
+                        <i class="${skill.icon} text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">${skill.name}</h3>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-blue-600 h-2 rounded-full transition-all duration-1000" style="width: ${skill.level}%"></div>
+                        </div>
+                        <span class="text-sm text-gray-600">${skill.level}%</span>
+                    </div>
+                `;
+                container.appendChild(skillCard);
+            });
+        }
+
+        // Load Portfolio
+        function loadPortfolio() {
+            const container = document.getElementById('portfolioContainer');
+            container.innerHTML = '';
+            
+            portfolioData.portfolio.forEach(item => {
+                const portfolioCard = document.createElement('div');
+                portfolioCard.className = 'bg-white rounded-lg shadow-lg overflow-hidden card-hover';
+                portfolioCard.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center overflow-hidden">
+                        ${item.imageData ? 
+                            `<img src="${item.imageData}" alt="${item.title}" class="w-full h-full object-cover">` : 
+                            `<i class="${item.image} text-6xl text-white"></i>`
+                        }
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">${item.title}</h3>
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${item.tech.map(tech => `<span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">${tech}</span>`).join('')}
+                        </div>
+                        <a href="${item.link}" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            Lihat Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(portfolioCard);
+            });
+        }
+
+        // Load Contact Info
+        function loadContactInfo() {
+            const contactInfo = document.getElementById('contactInfo');
+            contactInfo.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-envelope text-blue-600 w-6"></i>
+                    <span class="ml-4 text-gray-700">${portfolioData.contact.email}</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-phone text-blue-600 w-6"></i>
+                    <span class="ml-4 text-gray-700">${portfolioData.contact.phone}</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt text-blue-600 w-6"></i>
+                    <span class="ml-4 text-gray-700">${portfolioData.contact.location}</span>
+                </div>
+            `;
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Contact Form Handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Terima kasih! Pesan Anda telah dikirim. Saya akan segera menghubungi Anda kembali.');
+            event.target.reset();
+        }
+
+        // Admin Functions
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                isAdminLoggedIn = true;
+                hideAdminLogin();
+                showAdminPanel();
+                loadAdminData();
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            hideAdminPanel();
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function showAdminSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(el => el.classList.add('hidden'));
+            // Show selected section
+            document.getElementById(`admin${section.charAt(0).toUpperCase() + section.slice(1)}`).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                btn.className = 'admin-nav-btn w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100';
+            });
+            event.target.className = 'admin-nav-btn w-full text-left px-4 py-2 rounded-lg bg-blue-600 text-white';
+        }
+
+        function loadAdminData() {
+            // Load Hero data
+            document.getElementById('editHeroName').value = portfolioData.hero.name;
+            document.getElementById('editHeroTitle').value = portfolioData.hero.title;
+            document.getElementById('editHeroDescription').value = portfolioData.hero.description;
+            
+            // Load About data
+            document.getElementById('editAboutTitle').value = portfolioData.about.title;
+            document.getElementById('editAboutDescription').value = portfolioData.about.description;
+            document.getElementById('editAboutEmail').value = portfolioData.about.email;
+            document.getElementById('editAboutPhone').value = portfolioData.about.phone;
+            document.getElementById('editAboutLocation').value = portfolioData.about.location;
+            document.getElementById('editAboutExperience').value = portfolioData.about.experience;
+            
+            // Load Contact data
+            document.getElementById('editContactEmail').value = portfolioData.contact.email;
+            document.getElementById('editContactPhone').value = portfolioData.contact.phone;
+            document.getElementById('editContactLocation').value = portfolioData.contact.location;
+            
+            // Load Skills admin
+            loadSkillsAdmin();
+            loadPortfolioAdmin();
+        }
+
+        function loadSkillsAdmin() {
+            const container = document.getElementById('skillsAdmin');
+            container.innerHTML = '';
+            
+            portfolioData.skills.forEach((skill, index) => {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'bg-gray-50 p-4 rounded-lg';
+                skillDiv.innerHTML = `
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-3">
+                            <input type="text" value="${skill.name}" class="skill-name w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                        <div class="col-span-2">
+                            <input type="number" value="${skill.level}" min="0" max="100" class="skill-level w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                        <div class="col-span-3">
+                            <input type="text" value="${skill.icon}" class="skill-icon w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}" placeholder="fas fa-code">
+                        </div>
+                        <div class="col-span-2">
+                            <i class="${skill.icon} text-2xl text-blue-600"></i>
+                        </div>
+                        <div class="col-span-2">
+                            <button onclick="removeSkill(${index})" class="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(skillDiv);
+            });
+        }
+
+        function loadPortfolioAdmin() {
+            const container = document.getElementById('portfolioAdmin');
+            container.innerHTML = '';
+            
+            portfolioData.portfolio.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'bg-gray-50 p-4 rounded-lg';
+                itemDiv.innerHTML = `
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Project</label>
+                        <div class="flex items-center space-x-4">
+                            <div id="portfolioImagePreview${index}" class="w-24 h-24 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
+                                ${item.imageData ? `<img src="${item.imageData}" alt="Portfolio" class="w-full h-full object-cover">` : `<i class="${item.image} text-2xl text-gray-400"></i>`}
+                            </div>
+                            <div>
+                                <input type="file" id="portfolioImageUpload${index}" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'portfolio', ${index})">
+                                <button type="button" onclick="document.getElementById('portfolioImageUpload${index}').click()" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 text-sm">
+                                    <i class="fas fa-upload mr-1"></i>Upload
+                                </button>
+                                <button type="button" onclick="removeImage('portfolio', ${index})" class="bg-red-600 text-white px-3 py-2 rounded hover:bg-red-700 ml-2 text-sm">
+                                    <i class="fas fa-trash mr-1"></i>Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Judul</label>
+                            <input type="text" value="${item.title}" class="portfolio-title w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Icon (jika tidak ada gambar)</label>
+                            <input type="text" value="${item.image}" class="portfolio-image w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                        <textarea class="portfolio-description w-full px-3 py-2 border border-gray-300 rounded" rows="2" data-index="${index}">${item.description}</textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Link</label>
+                            <input type="text" value="${item.link}" class="portfolio-link w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Technologies (pisahkan dengan koma)</label>
+                            <input type="text" value="${item.tech.join(', ')}" class="portfolio-tech w-full px-3 py-2 border border-gray-300 rounded" data-index="${index}">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="removePortfolioItem(${index})" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                            <i class="fas fa-trash mr-2"></i>Hapus
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function addSkill() {
+            portfolioData.skills.push({
+                name: "New Skill",
+                level: 50,
+                icon: "fas fa-code"
+            });
+            loadSkillsAdmin();
+        }
+
+        function removeSkill(index) {
+            portfolioData.skills.splice(index, 1);
+            loadSkillsAdmin();
+        }
+
+        function addPortfolioItem() {
+            portfolioData.portfolio.push({
+                title: "New Project",
+                description: "Project description",
+                image: "fas fa-project-diagram",
+                link: "#",
+                tech: ["HTML", "CSS"],
+                imageData: null
+            });
+            loadPortfolioAdmin();
+        }
+
+        function removePortfolioItem(index) {
+            portfolioData.portfolio.splice(index, 1);
+            loadPortfolioAdmin();
+        }
+
+        function saveChanges() {
+            // Save Hero data
+            portfolioData.hero.name = document.getElementById('editHeroName').value;
+            portfolioData.hero.title = document.getElementById('editHeroTitle').value;
+            portfolioData.hero.description = document.getElementById('editHeroDescription').value;
+            
+            // Save About data
+            portfolioData.about.title = document.getElementById('editAboutTitle').value;
+            portfolioData.about.description = document.getElementById('editAboutDescription').value;
+            portfolioData.about.email = document.getElementById('editAboutEmail').value;
+            portfolioData.about.phone = document.getElementById('editAboutPhone').value;
+            portfolioData.about.location = document.getElementById('editAboutLocation').value;
+            portfolioData.about.experience = document.getElementById('editAboutExperience').value;
+            
+            // Save Contact data
+            portfolioData.contact.email = document.getElementById('editContactEmail').value;
+            portfolioData.contact.phone = document.getElementById('editContactPhone').value;
+            portfolioData.contact.location = document.getElementById('editContactLocation').value;
+            
+            // Save Skills data
+            document.querySelectorAll('.skill-name').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.skills[index].name = input.value;
+            });
+            document.querySelectorAll('.skill-level').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.skills[index].level = parseInt(input.value);
+            });
+            document.querySelectorAll('.skill-icon').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.skills[index].icon = input.value;
+            });
+            
+            // Save Portfolio data
+            document.querySelectorAll('.portfolio-title').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.portfolio[index].title = input.value;
+            });
+            document.querySelectorAll('.portfolio-description').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.portfolio[index].description = input.value;
+            });
+            document.querySelectorAll('.portfolio-image').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.portfolio[index].image = input.value;
+            });
+            document.querySelectorAll('.portfolio-link').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.portfolio[index].link = input.value;
+            });
+            document.querySelectorAll('.portfolio-tech').forEach(input => {
+                const index = input.dataset.index;
+                portfolioData.portfolio[index].tech = input.value.split(',').map(tech => tech.trim());
+            });
+            
+            // Update frontend
+            updateFrontend();
+            alert('Perubahan berhasil disimpan!');
+        }
+
+        function updateFrontend() {
+            // Update Hero section
+            document.getElementById('heroName').textContent = portfolioData.hero.name;
+            document.getElementById('heroTitle').textContent = portfolioData.hero.title;
+            document.getElementById('heroDescription').textContent = portfolioData.hero.description;
+            
+            // Update Hero image
+            const heroImageContainer = document.getElementById('heroImageContainer');
+            if (portfolioData.hero.imageData) {
+                heroImageContainer.innerHTML = `<img src="${portfolioData.hero.imageData}" alt="Profile" class="w-full h-full object-cover">`;
+            } else {
+                heroImageContainer.innerHTML = '<i class="fas fa-user text-6xl text-white"></i>';
+            }
+            
+            // Update About section
+            document.getElementById('aboutTitle').textContent = portfolioData.about.title;
+            document.getElementById('aboutDescription').textContent = portfolioData.about.description;
+            document.getElementById('aboutEmail').textContent = portfolioData.about.email;
+            document.getElementById('aboutPhone').textContent = portfolioData.about.phone;
+            document.getElementById('aboutLocation').textContent = portfolioData.about.location;
+            document.getElementById('aboutExperience').textContent = portfolioData.about.experience;
+            
+            // Update About image
+            const aboutImageContainer = document.getElementById('aboutImageContainer');
+            if (portfolioData.about.imageData) {
+                aboutImageContainer.innerHTML = `<img src="${portfolioData.about.imageData}" alt="About" class="w-full h-full object-cover">`;
+            } else {
+                aboutImageContainer.innerHTML = '<i class="fas fa-user text-8xl text-gray-400"></i>';
+            }
+            
+            // Reload dynamic sections
+            loadSkills();
+            loadPortfolio();
+            loadContactInfo();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Image Upload Functions
+        function handleImageUpload(event, section, index = null) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Silakan pilih file gambar yang valid (JPG, PNG, GIF, dll).');
+                event.target.value = ''; // Reset input
+                return;
+            }
+
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file harus kurang dari 5MB.');
+                event.target.value = ''; // Reset input
+                return;
+            }
+
+            // Show loading indicator
+            const loadingText = 'Mengupload gambar...';
+            if (section === 'hero') {
+                document.getElementById('heroImagePreview').innerHTML = `<div class="text-center"><i class="fas fa-spinner fa-spin text-2xl text-gray-400"></i><p class="text-xs mt-2">${loadingText}</p></div>`;
+            } else if (section === 'about') {
+                document.getElementById('aboutImagePreview').innerHTML = `<div class="text-center"><i class="fas fa-spinner fa-spin text-4xl text-gray-400"></i><p class="text-xs mt-2">${loadingText}</p></div>`;
+            } else if (section === 'portfolio' && index !== null) {
+                const preview = document.getElementById(`portfolioImagePreview${index}`);
+                if (preview) {
+                    preview.innerHTML = `<div class="text-center"><i class="fas fa-spinner fa-spin text-2xl text-gray-400"></i><p class="text-xs mt-1">${loadingText}</p></div>`;
+                }
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                
+                // Store image data
+                if (section === 'hero') {
+                    portfolioData.hero.imageData = imageData;
+                    updateImagePreview('heroImagePreview', imageData, 'rounded-full');
+                    // Also update the main hero image immediately
+                    updateHeroImageOnSite(imageData);
+                } else if (section === 'about') {
+                    portfolioData.about.imageData = imageData;
+                    updateImagePreview('aboutImagePreview', imageData, 'rounded-lg');
+                    // Also update the main about image immediately
+                    updateAboutImageOnSite(imageData);
+                } else if (section === 'portfolio' && index !== null) {
+                    portfolioData.portfolio[index].imageData = imageData;
+                    updateImagePreview(`portfolioImagePreview${index}`, imageData, 'rounded-lg');
+                }
+                
+                // Show success message
+                showUploadSuccess();
+            };
+            
+            reader.onerror = function() {
+                alert('Terjadi kesalahan saat membaca file. Silakan coba lagi.');
+                event.target.value = ''; // Reset input
+                // Restore original preview
+                if (section === 'hero') {
+                    document.getElementById('heroImagePreview').innerHTML = '<i class="fas fa-user text-2xl text-gray-400"></i>';
+                } else if (section === 'about') {
+                    document.getElementById('aboutImagePreview').innerHTML = '<i class="fas fa-user text-4xl text-gray-400"></i>';
+                } else if (section === 'portfolio' && index !== null) {
+                    const preview = document.getElementById(`portfolioImagePreview${index}`);
+                    if (preview) {
+                        preview.innerHTML = `<i class="${portfolioData.portfolio[index].image} text-2xl text-gray-400"></i>`;
+                    }
+                }
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        function updateImagePreview(previewId, imageData, additionalClass = '') {
+            const preview = document.getElementById(previewId);
+            if (preview) {
+                preview.innerHTML = `<img src="${imageData}" alt="Preview" class="w-full h-full object-cover ${additionalClass}">`;
+            }
+        }
+
+        function updateHeroImageOnSite(imageData) {
+            const heroImageContainer = document.getElementById('heroImageContainer');
+            if (heroImageContainer) {
+                heroImageContainer.innerHTML = `<img src="${imageData}" alt="Profile" class="w-full h-full object-cover rounded-full">`;
+            }
+        }
+
+        function updateAboutImageOnSite(imageData) {
+            const aboutImageContainer = document.getElementById('aboutImageContainer');
+            if (aboutImageContainer) {
+                aboutImageContainer.innerHTML = `<img src="${imageData}" alt="About" class="w-full h-full object-cover rounded-lg">`;
+            }
+        }
+
+        function showUploadSuccess() {
+            // Create and show success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.innerHTML = '<i class="fas fa-check mr-2"></i>Gambar berhasil diupload!';
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function removeImage(section, index = null) {
+            if (confirm('Apakah Anda yakin ingin menghapus gambar ini?')) {
+                if (section === 'hero') {
+                    portfolioData.hero.imageData = null;
+                    document.getElementById('heroImagePreview').innerHTML = '<i class="fas fa-user text-2xl text-gray-400"></i>';
+                    // Reset file input
+                    document.getElementById('heroImageUpload').value = '';
+                    // Update main site
+                    document.getElementById('heroImageContainer').innerHTML = '<i class="fas fa-user text-6xl text-white"></i>';
+                } else if (section === 'about') {
+                    portfolioData.about.imageData = null;
+                    document.getElementById('aboutImagePreview').innerHTML = '<i class="fas fa-user text-4xl text-gray-400"></i>';
+                    // Reset file input
+                    document.getElementById('aboutImageUpload').value = '';
+                    // Update main site
+                    document.getElementById('aboutImageContainer').innerHTML = '<i class="fas fa-user text-8xl text-gray-400"></i>';
+                } else if (section === 'portfolio' && index !== null) {
+                    portfolioData.portfolio[index].imageData = null;
+                    const preview = document.getElementById(`portfolioImagePreview${index}`);
+                    if (preview) {
+                        preview.innerHTML = `<i class="${portfolioData.portfolio[index].image} text-2xl text-gray-400"></i>`;
+                    }
+                    // Reset file input
+                    const fileInput = document.getElementById(`portfolioImageUpload${index}`);
+                    if (fileInput) {
+                        fileInput.value = '';
+                    }
+                }
+                
+                // Show success message
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+                notification.innerHTML = '<i class="fas fa-trash mr-2"></i>Gambar berhasil dihapus!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-full');
+                }, 100);
+                
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initPortfolio();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984eb04a94aefd06',t:'MTc1ODg0NzAwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
